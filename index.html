@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Applications pour chercher du travail au Maroc</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;min-height:100dvh;padding:18px;color:white;
+background:radial-gradient(circle at top,#2563eb,#0f172a 60%,#020617)}
+.wrap{max-width:540px;margin:auto}
+.logo{font-size:60px;text-align:center}
+h1{text-align:center;font-size:30px;margin:6px;line-height:1.3}
+.sub{text-align:center;color:#dbeafe;margin-bottom:20px;line-height:1.6}
+.search{background:white;border-radius:20px;padding:15px;margin-bottom:18px;box-shadow:0 12px 28px #0006}
+.search input{width:100%;padding:13px;margin:5px 0;border:2px solid #e5e7eb;border-radius:12px;font-size:16px}
+.search button{width:100%;padding:14px;border:0;border-radius:12px;background:#f97316;color:white;font-size:18px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{display:block;text-decoration:none;background:white;color:#111827;border-radius:22px;padding:19px 12px;text-align:center;box-shadow:0 12px 25px #0005}
+.card:active{transform:scale(.96)}
+.icon{font-size:43px}
+.name{font-size:20px;font-weight:bold;margin:8px 0 5px}
+.desc{font-size:13px;color:#6b7280;line-height:1.55;min-height:62px}
+.enter{margin-top:11px;padding:10px;border-radius:11px;color:white;font-weight:bold}
+.orange{background:#f97316}.blue{background:#2563eb}.dark{background:#0a66c2}
+.green{background:#16a34a}.red{background:#dc2626}.purple{background:#7c3aed}
+.warn{background:#fef3c7;color:#92400e;border-radius:16px;padding:14px;text-align:center;margin-top:18px;line-height:1.6}
+.question{background:#ffffff1c;border:1px solid #ffffff33;border-radius:16px;padding:15px;text-align:center;margin-top:13px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="logo">💼</div>
+<h1>Chercher du travail au Maroc</h1>
+<p class="sub">Installe d'abord ces 4 applications,<br>ce sont les plus utiles 👇</p>
+
+<div class="search">
+<input id="job" placeholder="Métier : électricien, chauffeur, vendeur...">
+<input id="city" placeholder="Ville : Casablanca, Fès, Meknès...">
+<button onclick="searchJob()">🔍 Rechercher</button>
+</div>
+
+<div class="grid">
+
+<a class="card" target="_blank" href="https://www.rekrute.com">
+<div class="icon">🏢</div>
+<div class="name">ReKrute</div>
+<div class="desc">Pour les entreprises, les techniciens, les cadres et les stages</div>
+<div class="enter orange">Ouvrir →</div>
+</a>
+
+<a class="card" target="_blank" href="https://ma.indeed.com">
+<div class="icon">🔎</div>
+<div class="name">Indeed</div>
+<div class="desc">Beaucoup d'offres, par métier et par ville : « électricien Casablanca »</div>
+<div class="enter blue">Ouvrir →</div>
+</a>
+
+<a class="card" target="_blank" href="https://www.linkedin.com/jobs">
+<div class="icon">👔</div>
+<div class="name">LinkedIn</div>
+<div class="desc">Pour les offres d'emploi et contacter directement les entreprises</div>
+<div class="enter dark">Ouvrir →</div>
+</a>
+
+<a class="card" target="_blank" href="https://www.emploi-public.ma">
+<div class="icon">🏛️</div>
+<div class="name">Emploi Public</div>
+<div class="desc">Pour les concours et les postes de l'État</div>
+<div class="enter green">Ouvrir →</div>
+</a>
+
+<a class="card" target="_blank" href="https://www.anapec.ma">
+<div class="icon">🎓</div>
+<div class="name">ANAPEC</div>
+<div class="desc">Si tu es jeune diplômé ou technicien</div>
+<div class="enter red">Ouvrir →</div>
+</a>
+
+<a class="card" target="_blank" href="https://www.emploi.ma">
+<div class="icon">🇲🇦</div>
+<div class="name">Emploi.ma</div>
+<div class="desc">Dans le navigateur, pour voir encore plus d'offres</div>
+<div class="enter purple">Ouvrir →</div>
+</a>
+
+</div>
+
+<div class="warn">
+⚠️ <b>Attention :</b> ne paie jamais pour postuler.<br>
+Une vraie offre ne demande pas d'argent pour l'inscription.
+</div>
+
+<div class="question">
+❓ Tu cherches quel travail exactement, et dans quelle ville ?<br>
+Dis-moi aussi ton diplôme, je te dirai par quelle application commencer.
+</div>
+
+</div>
+
+<script>
+function searchJob(){
+  let job=document.getElementById("job").value.trim();
+  let city=document.getElementById("city").value.trim();
+  let url="https://ma.indeed.com/jobs?q="+encodeURIComponent(job)
+         +"&l="+encodeURIComponent(city);
+  window.open(url,"_blank");
+}
+</script>
+</body>
+</html>
